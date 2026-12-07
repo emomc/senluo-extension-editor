@@ -1,0 +1,9 @@
+pluginManagement {
+    repositories {
+        maven { name = 'MinecraftForge'; url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = new groovy.json.JsonSlurper().parse(new File(settingsDir, 'project.json'), 'UTF-8').namespace

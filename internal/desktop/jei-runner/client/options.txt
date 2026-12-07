@@ -1,0 +1,8 @@
+version:3465
+onboardAccessibility:false
+pauseOnLostFocus:false
+tutorialStep:none
+renderDistance:5
+simulationDistance:5
+guiScale:3
+lang:zh_cn

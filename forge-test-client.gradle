@@ -1,0 +1,35 @@
+gradle.beforeProject { project ->
+    project.pluginManager.withPlugin('net.minecraftforge.gradle') {
+        project.repositories.maven {
+            name = 'SenluoTestMods'
+            url = new File(project.gradle.gradleUserHomeDir, 'senluo-test-mods').toURI()
+            content { includeGroup('senluo.test') }
+        }
+        project.repositories.maven {
+            name = 'SenluoTestTools'
+            url = new File(project.gradle.gradleUserHomeDir, 'senluo-dependencies').toURI()
+            content { includeVersion('net.minecraftforge', 'srgutils', '0.4.11') }
+        }
+        project.dependencies.add('runtimeOnly', project.fg.deobf('senluo.test:jei:15.20.0.133'))
+        if (!project.providers.gradleProperty('senluoBaseTest').isPresent()) {
+            project.dependencies.add('runtimeOnly', project.fg.deobf('senluo.test:kaleidoscope-cookery:1.4.1'))
+            def tavern = new File(project.gradle.gradleUserHomeDir, 'senluo-test-mods/senluo/test/kaleidoscope-tavern/1.2.0/kaleidoscope-tavern-1.2.0.jar')
+            if (tavern.isFile()) project.dependencies.add('runtimeOnly', project.fg.deobf('senluo.test:kaleidoscope-tavern:1.2.0'))
+        }
+
+        // Published mods carry SRG-namespace Mixin refmaps. ForgeGradle remaps classes separately.
+        project.minecraft.runs.configureEach { run ->
+            run.property 'mixin.env.remapRefMap', 'true'
+            run.property 'mixin.env.refMapRemappingFile', project.tasks.named('createSrgToMcp').get().outputs.files.singleFile.absolutePath
+            run.property 'file.encoding', 'UTF-8'
+        }
+
+        // Client metadata and all assets were copied together during environment setup.
+        def version = new File(project.gradle.gradleUserHomeDir.parentFile, 'minecraft-1.20.1.json')
+        project.tasks.named('downloadMCMeta').configure { task ->
+            task.output.fileValue(version)
+            task.enabled = false
+        }
+        project.tasks.named('downloadAssets').configure { it.enabled = false }
+    }
+}

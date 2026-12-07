@@ -1,0 +1,6 @@
+gradle.beforeProject { project ->
+    project.pluginManager.withPlugin('net.minecraftforge.gradle') {
+        def editorBuild = project.file('.senluo/content.gradle')
+        if (editorBuild.isFile()) project.apply(from: editorBuild)
+    }
+}

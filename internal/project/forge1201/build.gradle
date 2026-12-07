@@ -1,0 +1,57 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+def metadata = new groovy.json.JsonSlurper().parse(file('project.json'), 'UTF-8')
+def modId = metadata.namespace
+
+group = "senluo.mod_${modId}"
+version = metadata.modVersion
+
+base {
+    archivesName = modId
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+minecraft {
+    mappings channel: 'official', version: metadata.minecraftVersion
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            mods {
+                "${modId}" { source sourceSets.main }
+            }
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = 'SenluoForgeTools'
+        url = new File(gradle.gradleUserHomeDir, 'senluo-dependencies').toURI()
+        content { includeVersion('net.minecraftforge', 'mergetool', '1.1.5') }
+    }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${metadata.minecraftVersion}-${metadata.forgeVersion}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+tasks.named('jar').configure {
+    finalizedBy 'reobfJar'
+}
+
+def editorBuild = file('.senluo/content.gradle')
+if (editorBuild.isFile()) apply from: editorBuild

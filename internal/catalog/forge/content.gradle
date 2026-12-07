@@ -1,0 +1,68 @@
+if (project.ext.has('senluoContentConfigured')) return
+project.ext.senluoContentConfigured = true
+
+def editor = file('.senluo')
+def catalog = file(providers.gradleProperty('senluoCatalog').getOrElse(new File(editor, 'catalog.json').path))
+def generated = layout.buildDirectory.dir('generated/senluo')
+def jeiApi = new File(gradle.gradleUserHomeDir, 'senluo-test-mods/senluo/test/jei/15.20.0.133/jei-15.20.0.133.jar')
+
+repositories.maven {
+    name = 'SenluoDataTools'
+    url = new File(gradle.gradleUserHomeDir, 'senluo-dependencies').toURI()
+    content { includeVersion('net.minecraftforge', 'srgutils', '0.4.11') }
+}
+if (jeiApi.isFile()) dependencies.add('compileOnly', files(jeiApi))
+
+sourceSets {
+    senluoProvider {
+        java.srcDirs = [new File(editor, 'provider')]
+        resources.srcDirs = [new File(editor, 'provider-resources')]
+        compileClasspath = configurations.compileClasspath
+        runtimeClasspath = output + configurations.runtimeClasspath
+    }
+    main {
+        java.srcDir new File(editor, 'sources')
+        if (jeiApi.isFile()) java.srcDir new File(editor, 'jei')
+        resources.srcDir generated
+        resources.exclude '.cache/**'
+    }
+}
+
+minecraft.runs {
+    data {
+        workingDirectory layout.buildDirectory.dir('senluo-data-run').get().asFile
+        args '--mod', 'senluo_content_datagen', '--all', '--output', generated.get().asFile.absolutePath
+        property 'senluo.catalog', catalog.absolutePath
+        property 'senluo.textures', new File(editor, 'textures').absolutePath
+        property 'file.encoding', 'UTF-8'
+        mods {
+            senluo_content_datagen { source sourceSets.senluoProvider }
+        }
+    }
+}
+
+def clientMetadata = new File(gradle.gradleUserHomeDir.parentFile, 'minecraft-1.20.1.json')
+if (clientMetadata.isFile()) {
+    tasks.named('downloadMCMeta').configure { task ->
+        task.output.fileValue(clientMetadata)
+        task.enabled = false
+    }
+    tasks.named('downloadAssets').configure { it.enabled = false }
+}
+
+tasks.named('processResources') {
+    dependsOn 'runData'
+    inputs.property('senluoCompatibility', 'kaleidoscope_cookery kaleidoscope_tavern')
+    doLast {
+        // Add optional dependencies in the build output. Existing project manifests remain editable.
+        def metadata = new groovy.json.JsonSlurper().parse(file('project.json'), 'UTF-8')
+        def mods = new File(destinationDir, 'META-INF/mods.toml')
+        def manifest = mods.getText('UTF-8')
+        ['kaleidoscope_cookery', 'kaleidoscope_tavern'].each { dependency ->
+            if (!(manifest =~ /(?m)^\s*modId\s*=\s*["']${dependency}["']/)) {
+                manifest += "\n[[dependencies.${metadata.namespace}]]\nmodId = \"${dependency}\"\nmandatory = false\nversionRange = \"[0,)\"\nordering = \"AFTER\"\nside = \"BOTH\"\n"
+            }
+        }
+        mods.setText(manifest, 'UTF-8')
+    }
+}

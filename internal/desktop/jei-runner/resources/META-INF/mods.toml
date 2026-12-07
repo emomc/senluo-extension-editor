@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="MIT"
+[[mods]]
+modId="__RUNNER_MOD_ID__"
+version="1"
+displayName="Senluo Recipe Screenshot Runner"

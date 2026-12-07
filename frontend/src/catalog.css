@@ -1,0 +1,182 @@
+.craft-editor {
+  --craft-green: #225e40;
+  --craft-border: #dce5de;
+  --craft-muted: #5d6a61;
+  --craft-gutter: clamp(14px, 2.7vw, 31px);
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  background: #f9fbf9;
+}
+
+.craft-toolbar {
+  flex: none;
+  padding-inline: var(--craft-gutter);
+  background: #fff;
+  border-bottom: 1px solid var(--craft-border);
+}
+
+.craft-controls {
+  display: flex;
+  min-height: 57px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+}
+
+.craft-navigation { display: flex; min-height: 54px; align-self: stretch; gap: 12px; }
+.craft-navigation button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px;
+  color: #516459;
+  background: transparent;
+  border: 0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.craft-navigation button:hover { background: #f4f7f4; }
+.craft-navigation button[aria-current] { color: var(--craft-green); font-weight: 650; }
+.craft-navigation button[aria-current]::after {
+  position: absolute;
+  right: 9px;
+  bottom: 0;
+  left: 9px;
+  height: 2px;
+  background: var(--craft-green);
+  content: '';
+}
+
+.folder-bar {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid #edf1ed;
+}
+.folder-bar > span { flex: none; padding: 7px 0; color: var(--craft-muted); font-size: 12px; font-weight: 620; }
+.folder-bar > button { align-self: start; margin-top: 2px; }
+.folder-navigation {
+  display: flex;
+  min-width: 0;
+  max-height: 70px;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 4px;
+  padding: 2px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.folder-navigation > button {
+  display: flex;
+  min-width: 0;
+  max-width: min(220px, 100%);
+  min-height: 30px;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  color: #4d6054;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.craft-navigation svg, .folder-navigation svg { flex: none; }
+.folder-navigation > button:hover { background: #f0f5f0; }
+.folder-navigation > button[aria-current] { color: var(--craft-green); background: #eaf2eb; font-weight: 650; }
+.folder-navigation button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+.craft-main { display: flex; min-width: 0; min-height: 0; flex: 1; flex-direction: column; padding: 18px var(--craft-gutter); overflow: auto; }
+.craft-actions { display: flex; min-width: 0; align-items: center; justify-content: flex-end; gap: 7px; }
+.content-search { display: flex; width: clamp(164px, 20vw, 230px); min-width: 115px; min-height: 35px; flex: 0 1 auto; align-items: center; gap: 7px; padding: 0 9px; color: var(--craft-muted); background: #fff; border: 1px solid var(--craft-border); border-radius: 5px; }
+.content-search:focus-within { border-color: #699c7e; }
+.content-search svg { flex: none; }
+.content-search input { min-width: 0; width: 100%; color: #25382b; background: transparent; border: 0; outline: none; font-size: 13px; }
+.content-button { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; }
+.craft-editor .solid-button { background: var(--craft-green); border-color: var(--craft-green); }
+.craft-editor .solid-button:not(:disabled):hover { background: #19492f; }
+
+.craft-empty { display: grid; flex: 1; align-content: center; justify-items: center; gap: 8px; padding: 20px 12px 56px; color: var(--craft-muted); }
+.craft-empty svg { color: #577263; }
+.craft-empty p { margin: 0; color: #304237; font-size: 15px; font-weight: 650; }
+.craft-empty span, .folder-empty { color: var(--craft-muted); font-size: 13px; }
+.craft-groups { display: grid; gap: 13px; }
+.content-group { min-width: 0; padding: 9px; background: #fff; border: 1px solid var(--craft-border); border-radius: 8px; }
+.group-header { display: flex; width: 100%; min-height: 33px; align-items: center; gap: 7px; padding: 3px 7px; color: #385243; text-align: left; background: transparent; border: 0; border-radius: 5px; font-size: 13px; font-weight: 640; }
+.group-header:hover { background: #f3f6f3; }
+.group-header span { margin-left: auto; color: var(--craft-muted); font-weight: 500; }
+.content-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(222px, 100%), 1fr)); gap: 8px; padding-top: 6px; }
+.content-card { display: grid; min-width: 0; min-height: 57px; grid-template-columns: 33px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 7px 9px; text-align: left; background: #fbfcfb; border: 1px solid #e2e9e3; border-radius: 6px; user-select: none; touch-action: none; cursor: grab; }
+.content-card:hover { background: #f0f6f1; border-color: #b4cebd; }
+.content-card.card-dragging { opacity: 0.58; cursor: grabbing; }
+.item-sprite { display: grid; width: 33px; height: 33px; flex: none; place-items: center; color: #587464; background: #edf3ed; border: 1px solid #e3ece4; border-radius: 5px; }
+.item-sprite img { width: 21px; height: 21px; object-fit: contain; image-rendering: pixelated; }
+.card-label { display: grid; min-width: 0; gap: 3px; }
+.card-label strong, .card-label small, .card-kind { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-label strong { color: #263b2e; font-size: 13px; font-weight: 650; }
+.card-label small { color: var(--craft-muted); font-size: 11px; }
+.card-kind { max-width: 70px; align-self: start; margin-top: 2px; color: #597064; font-size: 11px; }
+.folder-empty { grid-column: 1 / -1; margin: 1px 7px 8px; }
+.content-group.drop-target, .folder-navigation > button.drop-target { border-color: #4e956c; background: #e5f4e9; }
+
+.content-menu { position: fixed; z-index: 5; display: grid; width: 195px; padding: 4px; background: #fff; border: 1px solid var(--craft-border); border-radius: 7px; box-shadow: 0 8px 24px #1f483026; }
+.content-menu button { display: flex; min-height: 33px; align-items: center; gap: 8px; padding: 5px 8px; text-align: left; background: transparent; border: 0; border-radius: 4px; font-size: 13px; }
+.content-menu button:hover, .content-menu button:focus-visible { background: #edf4ee; }
+.danger-text { color: #963e2d; }
+.content-error, .content-notice { margin: 0 0 13px; padding: 8px 10px; font-size: 13px; overflow-wrap: anywhere; }
+.content-notice { color: var(--craft-green); }
+.content-error { color: #8f3c27; background: #fcf0eb; border: 1px solid #f4d9cd; border-radius: 5px; }
+
+.content-dialog { width: min(655px, calc(100vw - 34px)); max-height: calc(100vh - 34px); padding: 0; overflow: hidden; color: #24332a; background: #fff; border: 1px solid var(--craft-border); border-radius: 9px; box-shadow: 0 14px 39px #1d3a2850; }
+.content-dialog::backdrop { background: #20362a56; }
+.content-dialog.small-dialog { width: min(408px, calc(100vw - 34px)); }
+.content-dialog form { display: flex; max-height: calc(100vh - 38px); flex-direction: column; }
+.content-dialog header { display: flex; flex: none; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--craft-border); }
+.content-dialog h2 { font-size: 18px; font-weight: 670; }
+.content-dialog h3 { margin: 0; font-size: 14px; font-weight: 650; }
+.content-dialog-body { min-height: 0; padding: 15px 18px 18px; overflow: auto; }
+.content-dialog-body > p { margin: 0; font-size: 14px; }
+.content-dialog footer { display: flex; flex: none; justify-content: flex-end; gap: 7px; padding: 11px 18px; border-top: 1px solid var(--craft-border); }
+.craft-editor .danger-button { color: #fff; background: #983f2f; border-color: #983f2f; }
+.craft-editor .danger-button:not(:disabled):hover { background: #7f3023; }
+.dialog-error { margin: 8px 18px; }
+.editor-fields { display: grid; gap: 11px 15px; }
+.editor-fields.two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.editor-fields .wide-field { grid-column: 1 / -1; }
+.editor-field { display: grid; min-width: 0; align-content: start; gap: 5px; color: #334638; font-size: 13px; font-weight: 620; }
+.editor-field input, .editor-field select, .editor-field textarea { width: 100%; min-width: 0; min-height: 34px; padding: 6px 8px; color: #26382c; background: #fff; border: 1px solid #ccd8ce; border-radius: 5px; outline-color: #589a73; font-size: 13px; font-weight: 400; }
+.editor-field textarea { resize: vertical; }
+.editor-field small { color: var(--craft-muted); font-weight: 400; }
+.editor-texture { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: end; gap: 8px; margin-top: 13px; }
+.editor-texture .icon-button { align-self: end; margin-bottom: 3px; }
+.editor-section { display: grid; gap: 11px; margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--craft-border); }
+.editor-check { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.editor-check input { width: 15px; height: 15px; margin: 0; accent-color: var(--craft-green); }
+.editor-subheading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 10px; }
+.editor-section .editor-subheading { margin: 0; }
+.effect-fields { display: grid; grid-template-columns: minmax(100px, 2.5fr) repeat(3, minmax(56px, 1fr)) auto; align-items: end; gap: 6px; }
+.effect-fields .icon-button { margin-bottom: 3px; }
+.stack-fields { display: grid; grid-template-columns: minmax(0, 1fr) 80px; gap: 7px; }
+.recipe-deps { margin-top: 14px; }
+.editor-mode { display: flex; align-items: center; gap: 3px; padding: 2px; border: 1px solid var(--craft-border); border-radius: 5px; }
+.editor-mode button { display: inline-flex; min-height: 26px; align-items: center; gap: 5px; padding: 3px 7px; background: transparent; border: 0; border-radius: 4px; font-size: 12px; }
+.editor-mode button[aria-pressed='true'] { color: var(--craft-green); background: #e6f0e8; }
+.editor-field .raw-recipe { background: #fbfcfb; font-family: 'Cascadia Mono', Consolas, monospace; }
+
+@media (max-width: 780px) {
+  .craft-controls { gap: 4px 8px; }
+  .craft-navigation { gap: 4px; }
+  .craft-actions .content-button { padding-inline: 8px; }
+}
+
+@media (max-width: 620px) {
+  .craft-controls { padding-bottom: 8px; }
+  .craft-actions { flex: 1 1 100%; }
+  .craft-actions .content-search { flex: 1; }
+}

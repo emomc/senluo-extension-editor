@@ -1,0 +1,22 @@
+gradle.beforeProject { project ->
+    project.pluginManager.withPlugin('net.minecraftforge.gradle') {
+        def runner = project.file(project.property('senluoJeiRunner'))
+        def testSources = project.sourceSets.create('senluoJeiTest') {
+            java.srcDirs = [new File(runner, 'java')]
+            resources.srcDirs = [new File(runner, 'resources')]
+            compileClasspath = project.configurations.compileClasspath
+            runtimeClasspath = output + project.configurations.runtimeClasspath
+        }
+
+        // The project's client configuration supplies its mod and the built-in runtime dependencies.
+        project.afterEvaluate {
+            def client = project.minecraft.runs.getByName('client')
+            client.workingDirectory(new File(runner, 'client'))
+            client.property('senluo.jei.request', project.property('senluoJeiRequest').toString())
+            client.args('--width', '1280', '--height', '720')
+            client.mods {
+                __RUNNER_MOD_ID__ { source testSources }
+            }
+        }
+    }
+}
